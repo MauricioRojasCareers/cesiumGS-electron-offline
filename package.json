@@ -1,0 +1,30 @@
+{
+  "name": "first-electron-app",
+  "version": "1.0.0",
+  "description": "Just messing around with electron.js and following along with tutorial from documentation. The hope is to understand how to build electron apps so I can then integrate FlightPlanner with Electron and maybe come up with a deployable offline mode. ",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start-offline": "node start-offline-app.js",
+    "start-offline-terrain": "node start-offline-with-terrain.js",
+    "generate-tiles": "node generate-tiles.js",
+    "generate-terrain": "node generate-terrain.js",
+    "generate-ctb-terrain": "node generate-ctb-terrain.js",
+    "tile-server": "node enhanced-tile-server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Mauricio Rojas",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.3.0",
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "@mapbox/mbtiles": "^0.12.1",
+    "canvas": "^3.2.0",
+    "cesium": "^1.134.1",
+    "crypto-js": "^4.2.0",
+    "node-fetch": "^3.3.2",
+    "sqlite3": "^5.1.7"
+  }
+}

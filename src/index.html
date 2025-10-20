@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; connect-src 'self' https: http://localhost:*;"
+    />
+    <meta
+      http-equiv="X-Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; connect-src 'self' https: http://localhost:*;"
+    />
+    <title>CesiumGS Electron App</title>
+    <link
+      href="../node_modules/cesium/Build/Cesium/Widgets/widgets.css"
+      rel="stylesheet"
+    />
+    <script src="../node_modules/cesium/Build/Cesium/Cesium.js"></script>
+    <script src="./tile-interceptor.js"></script>
+    <style>
+      html,
+      body,
+      #cesiumContainer {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: sans-serif;
+      }
+      #cesiumContainer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+      .info-panel {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(42, 42, 42, 0.8);
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        z-index: 1000;
+        max-width: 300px;
+      }
+      .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #ff6b6b;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        font-family: sans-serif;
+        font-weight: bold;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        opacity: 0;
+        visibility: hidden;
+      }
+      .toast.show {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      .toast.online {
+        background: #51cf66;
+      }
+      .tile-interceptor-panel {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(42, 42, 42, 0.9);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        z-index: 1000;
+        min-width: 250px;
+        font-family: monospace;
+        font-size: 12px;
+      }
+      .tile-interceptor-panel h4 {
+        margin: 0 0 10px 0;
+        color: #4ecdc4;
+      }
+      .tile-interceptor-panel button {
+        background: #4ecdc4;
+        color: #2c3e50;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px 0;
+        font-weight: bold;
+      }
+      .tile-interceptor-panel button:hover {
+        background: #45b7b8;
+      }
+      .tile-interceptor-panel button:disabled {
+        background: #666;
+        cursor: not-allowed;
+      }
+      .tile-stats {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #555;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cesiumContainer"></div>
+    
+    <div class="tile-interceptor-panel">
+      <h4>🎯 Tile Interceptor</h4>
+      <button id="toggleInterceptor">Enable Interceptor</button>
+      <button id="showStats">Show Stats</button>
+      <button id="clearTiles">Clear Tiles</button>
+      <div class="tile-stats" id="tileStats">
+        <div>Status: <span id="interceptorStatus">Disabled</span></div>
+        <div>Tiles Saved: <span id="tileCount">0</span></div>
+        <div>Last Updated: <span id="lastUpdated">Never</span></div>
+      </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
